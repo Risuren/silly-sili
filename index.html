@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#3a3038" />
+    <!-- Opened from an iPhone's Home Screen, the game has no browser bars -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Silly, Sili!</title>
+    <link rel="icon" type="image/svg+xml" href="./src/brand/icon.svg" />
+    <link rel="apple-touch-icon" href="./src/brand/icon-180.png" />
+    <meta name="apple-mobile-web-app-title" content="Silly, Sili!" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body data-at="menu">
+    <canvas id="game" tabindex="0"></canvas>
+
+    <div id="danger"></div>
+    <div id="fire"></div>
+    <div id="marks"></div>
+    <div id="stick"><i></i></div>
+
+    <!-- Everything here is scaled together, to fit any screen. Pictures: data-ic="name size", filled in by icons.ts -->
+    <div id="ui">
+      <div id="corner">
+        <canvas id="map"></canvas>
+        <div id="list"></div>
+      </div>
+      <div id="top"><b id="clock"></b><span id="pips"></span><i id="homeic" data-ic="home 26"></i><span id="goal"></span></div>
+      <div id="pals"></div>
+      <button id="gear" type="button" aria-label="Menu" data-ic="menu 32"></button>
+      <div id="status"><i></i><b></b></div>
+      <div id="burn"><b class="big"></b><div class="bar"><i data-ic="chili 30"></i><u><s></s></u><b></b></div><div id="beat"><em></em></div><span></span></div>
+      <div id="banner"></div>
+      <div id="lips"><i data-ic="chili 22"></i><b></b></div>
+      <div id="carry"><i></i><b></b></div>
+      <button id="power" type="button" hidden><kbd>E</kbd><i></i><b></b></button>
+      <div id="breath"><i data-ic="walk 24"></i><b></b><u><s></s></u><u><s></s></u></div>
+      <div id="gigil"><i data-ic="gigil 24"></i><u><s></s><em></em></u></div>
+      <button id="act" type="button"><kbd>SPACE</kbd><i></i><b></b></button>
+      <div id="hint">Click the street to look around with the mouse</div>
+      <div id="stats"></div>
+      <div id="teach"><div class="left"><i data-ic="touch 66"></i><b>Move</b></div><div class="right"><i data-ic="touch 66"></i><b>Drag here to look</b></div><p>Do both at the same time!</p></div>
+
+      <div id="task"><canvas></canvas><div class="hd"><i></i><b></b><span class="n"></span></div><div class="ft"><span></span></div><div class="sakto">SAKTO!<small>counts for two</small></div></div>
+
+      <div id="count"><div><span>No peeking! They are running away</span><b></b><i data-ic="taya 48"></i></div></div>
+      <!-- While the next street is being made -->
+      <div id="loading"><i data-ic="tsinelas 84"></i><b>Getting the street ready...</b><span>Everybody meets at the store</span></div>
+      <div id="words"></div>
+      <div id="role"></div>
+      <div id="powers" hidden><b>Your second button:</b><div></div></div>
+      <div id="result"><h1></h1><div class="sign mine"><i></i><span></span></div><div class="ends"></div><div class="chips"></div><div class="row"><button id="again" class="board yellow" type="button"><i data-ic="play 34"></i><span><em></em><small></small></span></button><button id="quit2" class="board teal" type="button"><i data-ic="leave 36"></i><span>Leave</span></button></div></div>
+
+      <div id="tag" class="sign"><i data-ic="lobby 24"></i><span>Run around while you wait</span></div>
+      <div id="lobby" class="sheet">
+        <div class="ttl"><b>TAMBAYAN</b><span id="howmany" class="n"></span></div>
+        <div class="code"><div id="roomcode"></div><div class="invite"></div></div>
+        <p id="invited" role="status" hidden></p>
+        <ul id="people"></ul>
+        <p id="twins" role="status" hidden></p>
+        <div class="dials">
+          <div id="fill" class="dial"><p><b>Fill with bots up to</b></p><div><button class="less" type="button" aria-label="Fewer bots"><u></u></button><output></output><button class="more" type="button" aria-label="More bots"><u></u></button></div></div>
+          <div id="tayas" class="dial"><p><b>Taya</b><small></small></p><div><button class="less" type="button" aria-label="Fewer Taya"><u></u></button><output></output><button class="more" type="button" aria-label="More Taya"><u></u></button></div></div>
+        </div>
+        <div class="row"><button id="go" class="board yellow" type="button"><i data-ic="play 34"></i><span></span></button><button id="leave" class="board teal" type="button" aria-label="Leave" data-ic="leave 34"></button></div>
+      </div>
+
+      <div id="menu">
+        <div class="veil"></div>
+        <h1 id="logo" role="img" aria-label="Silly, Sili!"></h1>
+        <div id="choices">
+          <button id="quick" class="board yellow big" type="button"><i data-ic="play 46"></i><span>QUICK PLAY<small>with bots, starts at once</small></span></button>
+          <button id="create" class="board teal" type="button"><i data-ic="lobby 36"></i><span>Create a lobby</span></button>
+          <button id="withcode" class="board teal" type="button"><i data-ic="code 36"></i><span>Join with a code</span></button>
+        </div>
+        <div id="guest" hidden><button id="enter" class="board yellow big" type="button"><i data-ic="lobby 46"></i><span>Joining...</span></button></div>
+        <div id="note" class="sign" role="status" hidden></div>
+        <label id="nameplate" class="board cream"><small>Your name</small><input id="name" type="text" maxlength="12" placeholder="Type it here" autocomplete="off" spellcheck="false" aria-label="Your name" /></label>
+        <button id="me" class="board cream" type="button"><i class="photo"></i><span><small>PLAYING AS</small><b></b><em><i data-ic="clothes 22"></i> Change</em></span></button>
+        <div class="caps">
+          <button id="setting" class="cap" type="button" aria-label="Settings" data-ic="settings 34"></button>
+          <button id="howto" class="cap" type="button" aria-label="How to play" data-ic="how 34"></button>
+          <button id="sound" class="cap" type="button" aria-label="Sound"></button>
+          <button class="cap yellow" type="button" aria-label="Full screen" data-full data-ic="full 32"></button>
+        </div>
+      </div>
+
+      <div id="codebox" class="dim" hidden><div class="sheet small">
+        <div class="ttl"><button id="codeback" class="cap mini" type="button" aria-label="Back" data-ic="back 24"></button><b>Join with a code</b><span></span></div>
+        <p>Type the code your friend sent you</p>
+        <input id="code" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Lobby code" />
+        <button id="join" class="board yellow" type="button"><i data-ic="play 34"></i><span>JOIN</span></button>
+      </div></div>
+
+      <!-- The five kids themselves stand behind this, in front of the store: lineup.ts puts each button over its kid -->
+      <div id="pick" role="group" aria-label="Who are you?" hidden>
+        <div class="kids"></div>
+        <div class="head"><button id="pickback" class="cap mini" type="button" aria-label="Back" data-ic="back 24"></button><b>Who are you?</b></div>
+        <div class="foot"><p role="status"></p><button id="ready" class="board yellow" type="button"><i data-ic="check 34"></i><span>READY</span></button></div>
+      </div>
+
+      <div id="how" class="dim" hidden><div class="sheet">
+        <div class="ttl"><button id="howback" class="cap mini" type="button" aria-label="Back" data-ic="back 24"></button><b>How to play</b><span></span></div>
+        <div class="steps">
+          <div><i data-ic="suka 48"></i><b>Do the errands</b><small>Follow the yellow arrow. Each one is a small game</small></div>
+          <div><i data-ic="taya 48"></i><b>Run from the Taya</b><small>The first touch burns your lips, the second catches you</small></div>
+          <div><i data-ic="help 48"></i><b>Save your friends</b><small>Stand close to one who is burning</small></div>
+          <div><i data-ic="home 48"></i><b>UWI NA!</b><small>All errands done? Run to a gate</small></div>
+        </div>
+        <p><b>Are you the Taya?</b> Touch everyone twice before they get home. Someone who was caught and saved needs only one touch. The third time they join you. Follow footprints and noise.</p>
+        <p class="made">Nanay's and Aling Nena's voices were made with ElevenLabs (elevenlabs.io).</p>
+        <div class="tricks">
+          <section><h4><i data-ic="tropa 26"></i>Tropa tricks</h4><ul>
+            <li><i data-ic="walk 26"></i><span><b>Walk</b> <span class="onpc">(hold Shift)</span><span class="onphone">(push the stick halfway)</span>: no footprints, no sound</span></li>
+            <li><i data-ic="knock 26"></i><span><b>Yellow jumps:</b> you have 2 quick ones, then you are out of breath (<b>Napagod!</b>) and climb as slowly as the Taya. One comes back after 8 seconds without a jump, so run around things too</span></li>
+            <li><i data-ic="turn 26"></i><span><b>Go round corners:</b> slip out of the Taya's sight while they chase you and you run faster for 2 seconds</span></li>
+            <li><i data-ic="eye 26"></i><span><b>Red glow</b> on the ground shows where the Taya looks. The clapping gets louder when they come near</span></li>
+            <li><i data-ic="water 26"></i><span><b>Burnt lips?</b> Stand still at water for 8 seconds, or let a friend throw you ice</span></li>
+            <li><i data-ic="call 26"></i><span><b>Caught?</b> Fan on the beat to win time. After a rescue you leave no footprints for a moment</span></li>
+            <li><i data-ic="tsinelas 26"></i><span><b>Slipper:</b> two lie on the street. Hold one and wait until the Taya is inside your ring. Then tap: it hits by itself, and the Taya falls over for 2 seconds</span></li>
+            <li><i data-ic="gate 26"></i><span><b>Bang on a gate</b> to open it. It's loud, two are quicker, and then Nanay counts 60 seconds</span></li>
+            <li><i data-ic="home 26"></i><span><b>Last one left?</b> Find the hole in the fence and stand still to crawl through</span></li>
+          </ul></section>
+          <section><h4><i data-ic="taya 26"></i>Taya tricks</h4><ul>
+            <li><i data-ic="hagis 26"></i><span><b>Hagis:</b> throw chili powder. A hit is a first touch. They can dodge, or hide behind a wall</span></li>
+            <li><i data-ic="amoy 26"></i><span><b>Amoy:</b> sniff to see everybody near through walls. They are told, and a drum hides them</span></li>
+            <li><i data-ic="gigil 26"></i><span><b>Gigil:</b> chase for 18 seconds without a touch and you run faster. Out of sight for 4 seconds ends it</span></li>
+            <li><i data-ic="chili 26"></i><span><b>Guluhin:</b> spoil an errand somebody began. It loses a third and stays closed for 15 seconds</span></li>
+            <li><i data-ic="noise 26"></i><span><b>Red shapes</b> are errands. One that pulses was worked on just now</span></li>
+            <li><i data-ic="lock 26"></i><span><b>Close the hole</b> when only one is left, before they crawl home</span></li>
+          </ul></section>
+        </div>
+        <div class="chips onpc"><span class="chip"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> run</span><span class="chip"><kbd>MOUSE</kbd> look</span><span class="chip"><kbd>SPACE</kbd> do what the button says</span><span class="chip"><kbd>SHIFT</kbd> walk</span><span class="chip"><kbd>E</kbd> Taya's power</span></div>
+        <div class="thumbs onphone"><svg viewBox="0 0 170 74" width="170" height="74" aria-hidden="true"><rect x="13" y="3" width="144" height="66" rx="9" fill="#1f1229" stroke="#9fd8ff" stroke-width="2.5"/><rect x="22" y="8" width="126" height="56" rx="3" fill="#8fae98"/><path d="M22 44h126v17q0 3-3 3H25q-3 0-3-3z" fill="#d2b987"/><circle cx="46" cy="40" r="14" fill="none" stroke="#fff6e2" stroke-width="2.5"/><path d="M99 25h34M104 19l-7 6 7 6M128 19l7 6-7 6" fill="none" stroke="#ffc928" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(27 37) rotate(0) scale(.62)"><path d="M21 74V47L10 37q-6-6 0-10 4-3 9 2l4 4V10q0-7 7-7t7 7v18q13 2 15 7 2 4 1 14-1 14-6 25z" fill="#f2c79a" stroke="#1f1229" stroke-width="4" stroke-linejoin="round"/></g><g transform="translate(98 31) rotate(0) scale(.62)"><path d="M21 74V47L10 37q-6-6 0-10 4-3 9 2l4 4V10q0-7 7-7t7 7v18q13 2 15 7 2 4 1 14-1 14-6 25z" fill="#f2c79a" stroke="#1f1229" stroke-width="4" stroke-linejoin="round"/></g></svg><span><b>Left thumb:</b> move<br><b>Right thumb:</b> drag to look<br><b>Both</b> at the same time!</span><button id="again2" class="board teal" type="button"><i data-ic="help 22"></i><span>Show me in the game</span></button></div>
+      </div></div>
+
+      <div id="lost" class="dim" hidden><div class="sheet small">
+        <div class="ttl red"><b>Connection lost</b><span></span></div>
+        <i data-ic="away 60"></i>
+        <p></p>
+        <div class="row"><button id="bots" class="board yellow" type="button"><i data-ic="play 34"></i><span>PLAY BOTS</span></button><button id="lostok" class="board teal" type="button"><span>Back to menu</span></button></div>
+      </div></div>
+
+      <div id="pause" class="dim" hidden><div class="sheet small">
+        <div class="ttl"><b>Menu</b><span class="n">The game goes on!</span></div>
+        <button id="resume" class="board yellow" type="button"><i data-ic="play 34"></i><span>KEEP PLAYING</span></button>
+        <button id="setting2" class="board teal" type="button"><i data-ic="settings 34"></i><span>Settings</span></button>
+        <button id="side" class="board teal" type="button"><i data-ic="taya 34"></i><span></span></button>
+        <button id="quit" class="board red" type="button"><i data-ic="leave 34"></i><span>Leave</span></button>
+      </div></div>
+
+      <div id="settings" class="dim" role="dialog" aria-label="Settings" hidden><div class="sheet">
+        <div class="ttl"><b><i data-ic="settings 32"></i> Settings</b><button id="done" class="done" type="button">DONE</button></div>
+        <div class="slides"><label class="slide"><b>Camera speed</b><input id="speed" type="range" min="20" max="200" step="10" /><output></output></label><label class="slide"><b>Music</b><input id="music" type="range" min="0" max="100" step="5" /><output></output></label><label class="slide"><b>Sounds and voices</b><input id="effects" type="range" min="0" max="100" step="5" /><output></output></label></div>
+        <div class="cols">
+          <div><h4>Graphics</h4><div class="seg levels"></div><p></p><h4>Sharpness</h4><div class="seg sharps"></div><button class="board teal" type="button" data-full><i data-ic="turn 36"></i><span id="fullname"></span></button></div>
+          <div class="switches"></div>
+        </div>
+      </div></div>
+
+      <div id="turn" class="dim" hidden><div class="sheet">
+        <div class="phones" aria-hidden="true">
+          <svg viewBox="0 0 60 104" width="58"><rect x="3" y="3" width="54" height="98" rx="8" fill="#1f1229"/><rect x="7" y="10" width="46" height="82" rx="2" fill="#e79a86"/><path d="M7 66h46v26H7z" fill="#a8886a"/><path d="M14 44h32v26H14z" fill="#1c7a74" stroke="#1f1229" stroke-width="2"/><path d="M11 38h38l3 8H8z" fill="#fdf0d2" stroke="#1f1229" stroke-width="2"/></svg>
+          <svg width="64" viewBox="0 0 64 40"><path d="M6 32Q28 2 52 22M52 22l3-14M52 22l-14 0" fill="none" stroke="#1f1229" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 32Q28 2 52 22M52 22l3-14M52 22l-14 0" fill="none" stroke="#ffc928" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 104 60" width="104"><rect x="3" y="3" width="98" height="54" rx="8" fill="#1f1229"/><rect x="11" y="7" width="82" height="46" rx="2" fill="#e79a86"/><path d="M11 38h82v15H11z" fill="#a8886a"/><path d="M36 23h36v21H36z" fill="#1c7a74" stroke="#1f1229" stroke-width="2"/><path d="M33 16h42l4 8H29z" fill="#fdf0d2" stroke="#1f1229" stroke-width="2"/></svg>
+        </div>
+        <h2>Better sideways!</h2>
+        <p>You see more of the street, and your thumbs don't cover the game.</p>
+        <button class="board yellow" type="button" data-full><i data-ic="turn 50"></i><span id="turnname">FULL SCREEN<small>and turn the game sideways</small></span></button>
+        <button id="upright" type="button">Keep playing upright</button>
+        <div id="tip"></div>
+      </div></div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

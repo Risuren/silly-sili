@@ -1,0 +1,9 @@
+node_modules
+dist
+src/game
+src/purr.generated.d.ts
+.purrnet-web-game-*.json
+.vercel
+.env
+.env.*
+!.env.example

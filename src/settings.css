@@ -1,0 +1,28 @@
+/* The settings, on a tilted sign. What is chosen is yellow and has a tick, so it isn't only a color. */
+#settings { z-index: 8; grid-template-columns: minmax(0, 1fr); }
+#settings > .sheet { width: min(790px, 100%); }
+#settings .cols { display: grid; grid-template-columns: 1.28fr 1fr; gap: 16px; padding: 7px 5px 3px; }
+#settings h4 { margin-bottom: 4px; color: var(--deep); font: 400 18px/1 var(--sign); }
+#settings p { padding: 5px 0 5px; text-align: left; font-size: 14px; }
+.seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.seg button { position: relative; min-height: 46px; padding-bottom: 4px; background: var(--p-dark) center / 100% 100% no-repeat; color: #fff; font: 400 18px/1.1 var(--sign); text-shadow: var(--edge); }
+.seg.levels button { min-height: 50px; font-size: 20px; }
+.seg small { display: block; font: 700 13px var(--text); }
+.seg i { position: absolute; right: -5px; top: -8px; display: none; }
+.seg [aria-pressed="true"] { background-image: var(--p-yellow); } .seg [aria-pressed="true"] i { display: block; }
+#settings .cols .board { width: 100%; height: 46px; margin-top: 6px; justify-content: center; font-size: 18px; }
+.switches { display: grid; gap: 6px; align-content: start; }
+.switches .switch { flex-direction: row-reverse; justify-content: space-between; height: 40px; padding: 0 9px 0 12px; border-radius: 8px; background: var(--inset); font-size: 15.5px; }
+.tall #settings .cols { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.tall .switches .switch { height: 44px; }
+.wide #settings { padding: 5px 10px; } .wide .switches .switch { height: 38px; }
+.slides { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 3px 0 0; }
+.slide { display: grid; grid-template-columns: 1fr auto; align-items: center; height: 54px; padding: 5px 12px 0; border-radius: 8px; background: var(--inset); }
+.slide b { font: 400 16px/1 var(--sign); color: var(--deep); white-space: nowrap; } .slide output { grid-area: 1 / 2; color: #ffd23d; font: 400 16px/1 var(--sign); }
+.slide input { grid-column: 1 / 3; width: 100%; height: 34px; margin: -3px 0 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; touch-action: none; }
+.slide input::-webkit-slider-runnable-track { height: 12px; border: 2px solid var(--ink); border-radius: 7px; background: linear-gradient(90deg, var(--yellow) var(--at), #7d6aa8 var(--at)); }
+.slide input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -10px; border: 2.5px solid var(--ink); border-radius: 50%; background: var(--yellow); box-shadow: inset 0 -4px 0 #d9731a, inset 0 3px 0 #fff3b0; }
+.slide input::-moz-range-track { height: 8px; border: 2px solid var(--ink); border-radius: 7px; background: linear-gradient(90deg, var(--yellow) var(--at), #7d6aa8 var(--at)); }
+.slide input::-moz-range-thumb { width: 24px; height: 24px; border: 2.5px solid var(--ink); border-radius: 50%; background: var(--yellow); }
+.wide .slide { height: 49px; }
+.tall .slides { grid-template-columns: minmax(0, 1fr); gap: 6px; }

@@ -1,0 +1,23 @@
+{
+  "name": "silly-sili",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && tsc",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@purrnet/cheetah": "^0.55.0",
+    "@purrnet/three": "^0.55.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@purrnet/vite": "^0.55.0",
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  },
+  "license": "MIT"
+}
